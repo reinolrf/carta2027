@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Una carta para ti</title>
+<meta name="description" content="Tienes una carta de Año Nuevo. Toca para abrirla.">
+<meta property="og:title" content="Una carta para ti">
+<meta property="og:description" content="Tienes una carta de Año Nuevo. Toca para abrirla.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04191f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='22' rx='3' fill='%23d3302f'/%3E%3Cpath d='M2 7l14 11L30 7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Oleo+Script:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{color-scheme:dark;background:#052a2e;color:#fff;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+#sky,#city{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{background:linear-gradient(#04191f,#07383c 60%,#14625f)}
+#city{top:auto;height:34vh}
+main{position:relative;min-height:100%;display:grid;place-items:center;padding:28px 16px;overflow:clip}
+main>*{grid-area:1/1}
+.e{align-self:start;margin-top:calc(50vh - 28px - min(100vw - 32px,400px)*.35);width:min(100%,400px);aspect-ratio:10/7;position:relative;pointer-events:none;filter:none;transition:transform 1.5s cubic-bezier(.6,0,.25,1)}
+.e svg{display:block;width:100%;height:100%;overflow:visible}
+#back{z-index:1}#card{z-index:2}#front{z-index:3}
+#flap{z-index:4;transform-origin:50% 0;transition:transform .6s ease-in}
+#open{z-index:5;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;border-radius:10px;font:inherit;color:#fff}
+#open:focus-visible{outline:3px solid #fff;outline-offset:8px}
+#open span{position:absolute;left:0;right:0;text-align:center}
+#name{bottom:9%;font:400 clamp(27px,8vw,34px)/1 "Oleo Script",cursive}
+#hint{bottom:calc(100% + 22px);font-weight:600;font-size:18px;text-shadow:0 1px 8px #04191f}
+#seal{position:absolute;left:50%;top:56%;width:21%;transform:translate(-50%,-50%);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.07)}}
+#card{width:min(92%,460px);background:#fff;color:#16302f;border-radius:6px;padding:0 clamp(24px,7vw,42px) 34px;overflow:hidden;visibility:hidden;text-align:left}
+#card:focus{outline:0}
+#card svg{display:block;width:calc(100% + 2*clamp(24px,7vw,42px));margin:0 calc(-1*clamp(24px,7vw,42px)) 24px}
+h1{font:700 clamp(38px,11vw,50px)/1.05 "Oleo Script",cursive;color:#d3302f;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 13px}
+.gordo{font:700 30px/1.15 "Oleo Script",cursive;margin:18px 0}
+.bye{font:400 27px/1.2 "Oleo Script",cursive;color:#d3302f;margin:20px 0 0}
+.on #open{display:none}
+.on #flap{transform:perspective(900px) rotateX(180deg)}
+.out .e{transform:translateY(125vh)}
+.out #flap{transition:transform 1.5s cubic-bezier(.6,0,.25,1);transform:translateY(125vh) perspective(900px) rotateX(180deg)}
+.out #card{transition:transform 1.5s cubic-bezier(.6,0,.25,1),clip-path 1.5s cubic-bezier(.6,0,.25,1)}
+.done .e{display:none}
+@media(prefers-reduced-motion:reduce){#seal{animation:none}.e,#flap,.out #flap,.out #card{transition:none}}
+</style></head><body>
+<canvas id="sky"></canvas>
+<svg id="city" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#0c4a4b" d="M0 300V170h90v-40h80v60h70v-80h60v50h90v-70h50v90h330v-70h70v-50h60v90h80v-50h90v70h70v-30h60v160z"/>
+<path fill="#06292d" d="M0 300v-80h120v-40h110v50h90v-30h110v45h95V120h12l12-26h12V74l39-44 39 44v20h12l12 26h12v125h100v-50h110v35h95v-55h115v45h115v80z"/>
+<circle cx="600" cy="104" r="23" fill="#fff"/><path d="M600 104V86M600 104V91" stroke="#d3302f" stroke-width="4" stroke-linecap="round"/>
+<g id="win" fill="#ffb7a6"></g></svg>
+<main id="m">
+<div class="e" id="back"><svg viewBox="0 0 400 280"><rect width="400" height="280" rx="10" fill="#8f1a22"/></svg></div>
+<article id="card" tabindex="-1">
+<svg viewBox="0 0 460 120" aria-hidden="true"><path fill="#d3302f" d="M0 0h460v84Q230 142 0 84z"/><g id="rays" stroke-linecap="round" stroke-width="5"></g></svg>
+<h1>¡Feliz Año Nuevo, Deriman!</h1>
+<p>Te escribo para decirte algo muy importante:</p>
+<p class="gordo">Eres una puta.<br>Que te follen.</p>
+<p>Y además eres un blandengue, que lo sepas.</p>
+<p>Dicho esto, que te vaya muy bien en el trabajo y que el 2027 te trate mejor que yo.</p>
+<p>Ya te veré en Gran Canaria.</p>
+<p class="bye">Se te quiere, cabrón</p>
+</article>
+<div class="e" id="front"><svg viewBox="0 0 400 280"><path fill="#d3302f" d="M0 10 200 160 400 10V270q0 10-10 10H10q-10 0-10-10z"/><path fill="#e5463f" d="M4 277 180 138q20-15 40 0l176 139q-3 3-8 3H10q-4 0-6-3z"/></svg></div>
+<div class="e" id="flap"><svg viewBox="0 0 400 280"><path fill="#a92129" d="M0 14 184 172q16 13 32 0L400 14z"/><path fill="#ef5a4f" d="M10 0h380q10 0 10 10L215 160q-15 12-30 0L0 10Q0 0 10 0z"/></svg></div>
+<button class="e" id="open" aria-label="Abrir la carta">
+<svg id="seal" viewBox="0 0 100 100"><path fill="#ffd9cf" d="M50 2q12-3 20 6 13 0 17 12 12 7 9 20 6 12-3 22-1 14-14 18-7 12-20 12-11 9-22 2-14 1-20-11Q4 78 5 64-3 53 4 41 2 27 14 20 18 7 31 8q7-9 19-6z"/><circle cx="50" cy="50" r="33" fill="#fff"/><g id="tick" stroke="#a92129" stroke-width="4" stroke-linecap="round"></g><path d="M50 50V25M50 50V34" stroke="#a92129" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#a92129"/></svg>
+<span id="name">Para Deriman</span><span id="hint">Toca para abrir</span></button>
+</main>
+<script>{
+const $=i=>document.getElementById(i),m=$('m'),card=$('card'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const spoke=(cx,cy,a,r,R)=>`M${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}L${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}`;
+const ring=(cx,cy,n,r,R)=>[...Array(n)].map((_,i)=>spoke(cx,cy,i*2*Math.PI/n,r,R)).join('');
+$('tick').innerHTML=`<path d="${ring(50,50,12,27,29)}"/>`;
+$('rays').innerHTML=[[110,48,34,'#fff'],[232,58,44,'#ffb7a6'],[356,44,30,'#fff']].map(([x,y,r,c])=>`<path stroke="${c}" d="${ring(x,y,12,r*.4,r)}"/>`).join('');
+$('win').innerHTML=[[30,240],[70,262],[150,205],[190,235],[255,250],[350,225],[395,250],[560,170],[632,170],[560,215],[596,190],[632,235],[720,262],[790,220],[840,245],[900,250],[985,200],[1030,235],[1110,245],[1160,265]].map(([x,y])=>`<rect x="${x}" y="${y}" width="9" height="14"/>`).join('');
+// Fuegos artificiales
+const c=$('sky'),g=c.getContext('2d'),cols=['#ff6a5c','#fff','#ffb7a6','#7fe3d4'];let W,H,ps=[],last=0,next=600,lively=false;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);if(calm)still()};
+const burst=(x,y,s)=>{const k=cols[Math.random()*4|0];for(let i=0;i<54;i++){const a=i*Math.PI/27,v=s*(i%3?1:.55);ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,k:i%3?k:'#fff'})}};
+const dot=p=>{g.globalAlpha=Math.max(p.l,0);g.strokeStyle=p.k;g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.09,p.y-p.vy*.09);g.stroke()};
+const still=()=>{g.clearRect(0,0,W,H);for(const [x,y,r] of [[.2,.14,60],[.8,.2,80],[.5,.08,45]])for(let i=0;i<24;i++){const a=i*Math.PI/12;dot({x:x*W+Math.cos(a)*r,y:y*H+Math.sin(a)*r,vx:Math.cos(a)*180,vy:Math.sin(a)*180,l:.9,k:cols[i%2]})}};
+const tick=t=>{const d=Math.min((t-last)/1000,.04);last=t;if(t>next){burst(W*(.08+Math.random()*.84),H*(.06+Math.random()*(lively?.5:.2)),110+Math.random()*90);next=t+(lively?420:1500)}
+g.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx*d;p.y+=p.vy*d;p.vx*=1-1.1*d;p.vy=p.vy*(1-1.1*d)+45*d;p.l-=d*.6;dot(p)}requestAnimationFrame(tick)};
+size();addEventListener('resize',size);if(!calm)requestAnimationFrame(tick);
+// Abrir: la carta empieza recortada dentro del sobre y sale de él
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+$('open').onclick=async()=>{
+ const b=$('back').getBoundingClientRect(),k=card.getBoundingClientRect(),cut=Math.max(0,k.height-b.height+24);
+ card.style.transform=`translateY(${b.top+12-k.top}px)`;card.style.clipPath=`inset(0 0 ${cut}px 0)`;
+ m.classList.add('on');await wait(330);card.style.visibility='visible';await wait(290);
+ $('flap').style.zIndex=1;lively=true;m.classList.add('out');card.getBoundingClientRect();
+ card.style.transform='none';card.style.clipPath='inset(0)';
+ await wait(1550);m.classList.add('done');card.focus({preventScroll:true});await wait(12000);lively=false};
+}</script></body></html>
